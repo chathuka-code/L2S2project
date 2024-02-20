@@ -1,0 +1,116 @@
+@import "../assets/scss/theme.scss";
+
+//$header-background-color: #ffffff; // Replace with the actual color value
+
+.header {
+  background-color: #0c4a6f;
+  height: 60px;
+}
+
+.strip-background {
+  background-color: #072f49; // Replace with your desired background color
+  height: 100vh; // Set the height to 100% of the viewport height
+  width: 250px; // Set the width of the strip (adjust as needed)
+  position: fixed; // Fixed positioning to stay on the left side
+  top: 60px; // Stick to the top
+  left: 0; // Stick to the left
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 20px; // Add padding as needed
+  box-sizing: border-box; // Include padding and border in the element's total width and height
+}
+
+.formSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; // Optionally, set a specific height for vertical centering
+}
+
+.myForm {
+  margin-top: 15%;
+}
+
+.button-style {
+  margin-left: 68%;
+  background-color: #B5A28C;
+  border: none;
+}
+
+.custom-label {
+  margin-right: 20px; /* Adjust the value as needed */
+}
+
+.form-container {
+  border: 3px solid #B5A28C; /* Adjust color and thickness as needed */
+  
+  border-radius: 8px; /* Optional: Add border-radius for rounded corners */
+  margin-top: 1%; /* Adjust the margin as needed */
+  padding-bottom: 9%;
+}
+
+.custom-form-background {
+  background: #E1D9D1; /* Set your desired background color */
+  padding: 10%; /* Add padding for better visual appeal */
+  margin-left: 2.5%;
+}
+
+.custom-textfield {
+  border: 1px solid #D9D9D9;
+}
+
+.table-custom {
+  width: 50%; /* Adjust the width as needed */
+  margin-top: 5%;
+  margin-left: 22%; /* Center the table on the page, adjust margin as needed */
+}
+
+.table-custom tbody tr:nth-child(even) {
+  background-color: #B5A28C; /* Even row color */
+}
+
+.table-custom tbody tr:nth-child(odd) {
+  background-color: #ffffff; /* Odd row color */
+}
+
+.title{
+  border: 1px solid #B5A28C;
+  background-color: #B5A28C;
+  margin-top: 2%;
+  margin-left: 5%;
+  padding: 10px;
+  margin-right: 3%;
+  border-radius: 8px;
+}
+
+.custom-border {
+  border-color: #B5A28C; /* Replace with your custom color code */
+  //border-width: 2px; /* Adjust the thickness as needed */
+  margin: 10px; /* Adjust the margin as needed */
+}
+
+.three-dots {
+  display: inline-block;
+  transform: rotate(90deg); /* Rotate the dots to be horizontal */
+  color: #000; /* Set the color of the dots */
+}
+
+.dropdown-toggle::after {
+  display: none; /* Hide the down arrow */
+  
+}
+
+.dropdown-toggle {
+  background-color: transparent; /* Remove the dark background */
+  border: none; /* Remove the border */
+  padding: 0; /* Remove padding to make the button minimal */
+
+  &:hover,
+  &:focus,
+  &:active {
+    background-color: transparent; /* Remove background color on hover, focus, and click */
+    outline: none; /* Remove outline on focus (optional) */
+  }
+}

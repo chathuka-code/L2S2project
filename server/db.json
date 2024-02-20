@@ -1,0 +1,29 @@
+{
+  "groupcreation": [
+    {
+      "groupId": 14,
+      "groupName": "Party",
+      "id": "f9914"
+    },
+    {
+      "groupId": 16,
+      "groupName": "Rally",
+      "id": "f9916"
+    },
+    {
+      "groupId": 17,
+      "groupName": "Protest",
+      "id": "f9917"
+    },
+    {
+      "groupId": 18,
+      "groupName": "Demonstration",
+      "id": "f9918"
+    },
+    {
+      "groupId": 19,
+      "groupName": "Parade",
+      "id": "f9919"
+    }
+  ]
+}
