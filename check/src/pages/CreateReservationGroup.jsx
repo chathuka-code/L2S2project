@@ -3,20 +3,24 @@ import TextField from "../components/TextField";
 import Header from "../components/Header";
 import NaviBar from "../components/NaviBar";
 import FormButton from "../components/FormButton";
-import axios from "axios";
-import { RESERVATION_GROUP } from "../utils/constants.js";
+
+
 import "../scss/pages.scss";
 import { useNavigate } from "react-router-dom";
 import { Container, Row, Col, Table } from "react-bootstrap";
 import { toast, ToastContainer } from "react-toastify";
 import { Form } from "react-bootstrap";
 import "react-toastify/dist/ReactToastify.css";
+import { UseDispatch, useSelector } from "react-redux";
+import { createReservationGroup } from "../store/actions/ReservationGroupActions";
 
 //const BASE_URL = process.env.REACT_APP_BASE_URL;
-const BASE_URL = "http://localhost:3001";
+
 
 const CreateReservationGroup = () => {
   const navigate = useNavigate();
+  const dispatch = UseDispatch();
+  const reservationGroupData = useSelector((state) => state.createReservationGroup);
   const [groupName, setGroupName] = useState("");
   const [groupId, setGroupId] = useState("");
   const [submittedData, setSubmittedData] = useState(null);
