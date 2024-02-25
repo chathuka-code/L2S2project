@@ -2,46 +2,36 @@ import React, { useEffect, useState } from "react";
 import TextField from "../components/TextField";
 import Header from "../components/Header";
 import NaviBar from "../components/NaviBar";
-import FormButton from "../components/FormButton";
-import axios from "axios";
-import { RESERVATION_GROUP } from "../utils/constants.js";
-import "../scss/pages.scss";
 import { useNavigate } from "react-router-dom";
-import { Container, Row, Col, Table, Button, Modal } from "react-bootstrap";
-import { toast, ToastContainer } from "react-toastify";
+import { Row, Col, Button, Modal } from "react-bootstrap";
+import { toast } from "react-toastify";
 import { Form } from "react-bootstrap";
-import "react-toastify/dist/ReactToastify.css";
 import { useParams } from "react-router-dom";
-
-const BASE_URL = "http://localhost:3001";
-//const RESERVATION_GROUP = "/groupcreation";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchReservationGroupsById } from "../store/actions/ReservationGroupActions";
+import { editReservationGroup } from "../store/actions/ReservationGroupActions";
+import { handleEdit } from "../store/actions/ReservationGroupActions";
+import { deleteReservationGroup } from "../store/actions/ReservationGroupActions";
 
 const ManageReservationGroups = () => {
   const { id } = useParams();
-  const [formData, setFormData] = useState({
-    groupId: "",
-    groupName: "",
-    // Add additional form fields as needed
-  });
-  const [editMode, setEditMode] = useState(false);
+
+  const dispatch = useDispatch();
+
   const [showConfirmation, setShowConfirmation] = useState(false);
+  const navigate = useNavigate();
+  const fetchReservationGroupData = useSelector(
+    (state) => state.getReservationGroupById.fetchReservationGroupId
+  );
+  const editFlagData = useSelector(
+    (state) => state.editReservationGroupFlag.editReservationGroupFlag
+  );
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         if (id) {
-          const url = `${BASE_URL}${RESERVATION_GROUP}/${id}`;
-          const response = await axios.get(url);
-
-          if (response.data) {
-            // Set the form data based on the fetched data
-            setFormData({
-              groupId: response.data.groupId,
-              groupName: response.data.groupName,
-            });
-          } else {
-            console.error("Error: Data is undefined in the response");
-          }
+          dispatch(fetchReservationGroupsById(id));
         }
       } catch (error) {
         console.error("Error fetching data:", error);
@@ -49,20 +39,18 @@ const ManageReservationGroups = () => {
     };
 
     fetchData();
-  }, [id]);
+  }, [id, dispatch]);
 
-  const handleEdit = () => {
-    setEditMode(true);
+  const handleEditEvent = () => {
+    dispatch(handleEdit());
   };
 
-  const handleSave = async () => {
+  const handleSaveEvent = async () => {
     try {
       if (id) {
-        const url = `${BASE_URL}${RESERVATION_GROUP}/${id}`;
-        await axios.put(url, formData);
+        dispatch(editReservationGroup(id, fetchReservationGroupData));
+        dispatch({ type: "DETAIL_RESERVATION_GROUP_FLAG" });
         toast.success("Data saved successfully");
-        // After saving, switch back to read-only mode
-        setEditMode(false);
       } else {
         toast.error("Cannot save. ID is undefined.");
       }
@@ -75,19 +63,15 @@ const ManageReservationGroups = () => {
   const confirmDelete = async () => {
     try {
       if (id) {
-        const url = `${BASE_URL}${RESERVATION_GROUP}/${id}`;
-        await axios.delete(url);
+        dispatch(deleteReservationGroup(id));
         toast.success("Data deleted successfully");
-        // After deletion, navigate to a relevant page
-        //navigate("/dashboard");
       } else {
         toast.error("Cannot delete. ID is undefined.");
       }
     } catch (error) {
       console.error("Error deleting data:", error);
       toast.error("Error deleting data. Please try again.");
-    }
-    finally {
+    } finally {
       setShowConfirmation(false);
     }
   };
@@ -100,10 +84,12 @@ const ManageReservationGroups = () => {
     setShowConfirmation(false);
   };
 
+  const handleAddEvent = () => {
+    navigate(`/createReservationGroup`);
+  };
+
   return (
     <>
-      <ToastContainer />
-
       <Header className="header"></Header>
       <Row>
         <NaviBar></NaviBar>
@@ -113,47 +99,50 @@ const ManageReservationGroups = () => {
             <h6 className="title">
               Manage Reservation Group
               <Button onClick={handleDelete}>Delete</Button>{" "}
-              <Button onClick>Add</Button>{" "}
-              <Button onClick={handleEdit}>Edit</Button>{" "}
-              <Button onClick={handleSave}>Save</Button>
+              <Button onClick={handleAddEvent}>Add</Button>{" "}
+              <Button onClick={handleEditEvent}>Edit</Button>{" "}
+              <Button onClick={handleSaveEvent}>Save</Button>
             </h6>
 
             <Form className="myForm ">
               <TextField
                 className="textField custom-textfield"
-                value={formData.groupId}
+                value={fetchReservationGroupData.groupId}
                 label="GroupId"
                 disabled
-                //onChange={(e) => setGroupId(e.target.value)}
               />
               <TextField
                 className="textField custom-textfield"
-                value={formData.groupName}
+                value={fetchReservationGroupData.groupName}
                 label="GroupName"
-                disabled={!editMode}
-                onChange={(e) =>
-                  setFormData({ ...formData, groupName: e.target.value })
-                }
+                disabled={!editFlagData}
+                onChange={(e) => {
+                  dispatch({
+                    type: "GET_RESERVATION_GROUP_SUCCESS_BY_ID",
+                    payload: {
+                      ...fetchReservationGroupData,
+                      groupName: e.target.value,
+                    },
+                  });
+                }}
               />
             </Form>
           </div>
 
           <Modal show={showConfirmation} onHide={cancelDelete}>
-              <Modal.Header closeButton>
-                <Modal.Title>Confirm Deletion</Modal.Title>
-              </Modal.Header>
-              <Modal.Body>
-                Are you sure you want to delete this item?
-              </Modal.Body>
-              <Modal.Footer>
-                <Button variant="secondary" onClick={cancelDelete}>
-                  Cancel
-                </Button>
-                <Button variant="danger" onClick={confirmDelete}>
-                  Delete
-                </Button>
-              </Modal.Footer>
-            </Modal>
+            <Modal.Header closeButton>
+              <Modal.Title>Confirm Deletion</Modal.Title>
+            </Modal.Header>
+            <Modal.Body>Are you sure you want to delete this item?</Modal.Body>
+            <Modal.Footer>
+              <Button variant="secondary" onClick={cancelDelete}>
+                Cancel
+              </Button>
+              <Button variant="danger" onClick={confirmDelete}>
+                Delete
+              </Button>
+            </Modal.Footer>
+          </Modal>
         </Col>
       </Row>
     </>

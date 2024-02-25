@@ -1,85 +1,53 @@
-import React, { useEffect, useState } from "react";
 import TextField from "../components/TextField";
 import Header from "../components/Header";
 import NaviBar from "../components/NaviBar";
 import FormButton from "../components/FormButton";
-
-
-import "../scss/pages.scss";
-import { useNavigate } from "react-router-dom";
-import { Container, Row, Col, Table } from "react-bootstrap";
-import { toast, ToastContainer } from "react-toastify";
+import { Row, Col, Table } from "react-bootstrap";
+import { toast } from "react-toastify";
 import { Form } from "react-bootstrap";
-import "react-toastify/dist/ReactToastify.css";
-import { UseDispatch, useSelector } from "react-redux";
+import React, { useState } from "react";
+import { useDispatch } from "react-redux";
 import { createReservationGroup } from "../store/actions/ReservationGroupActions";
 
-//const BASE_URL = process.env.REACT_APP_BASE_URL;
-
-
 const CreateReservationGroup = () => {
-  const navigate = useNavigate();
-  const dispatch = UseDispatch();
-  const reservationGroupData = useSelector((state) => state.createReservationGroup);
+  const dispatch = useDispatch();
+
   const [groupName, setGroupName] = useState("");
   const [groupId, setGroupId] = useState("");
   const [submittedData, setSubmittedData] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try {
-      if (groupId && groupName) {
-        const data = {
-          groupId: groupId.toString(),
-          groupName: groupName,
-        };
-        console.log(data);
-        const url = `${BASE_URL}${RESERVATION_GROUP}`;
-        console.log(url);
 
-        const response = await axios.post(url, data, {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        });
-        if (response.status === 201) {
-          toast.success("Successfully added reservation group", {
-            position: "top-right",
-            autoClose: 2000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: false,
-            draggable: true,
-            progress: undefined,
-          });
+    if (groupId && groupName) {
+      const data = {
+        groupId: groupId.toString(),
+        groupName: groupName,
+      };
 
-          // Set the submitted data for rendering
-          setSubmittedData({
-            groupId: groupId,
-            groupName: groupName,
-          });
-
-          //new
-          setGroupId("");
-          setGroupName("");
-        }
+      try {
+        dispatch(createReservationGroup(data));
+        toast.success("Reservation group created successfully!");
+        // Rest of your code for success handling
+      } catch (error) {
+        toast.error("An error occurred. Please try again later.");
+        // Handle the error, you might want to log it or display a message
       }
-    } catch (error) {
-      toast.error(error?.message, {
-        position: "top-right",
-        autoClose: 2000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: false,
-        draggable: true,
-        progress: undefined,
+
+      // Set the submitted data for rendering
+      setSubmittedData({
+        groupId: groupId,
+        groupName: groupName,
       });
+
+      //new
+      setGroupId("");
+      setGroupName("");
     }
   };
+
   return (
     <>
-      <ToastContainer />
-
       <Header className="header"></Header>
       <Row>
         <NaviBar></NaviBar>

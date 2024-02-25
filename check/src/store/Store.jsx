@@ -1,10 +1,13 @@
 import { createStore, combineReducers, applyMiddleware } from "redux";
-import thunk from "redux-thunk";
+import {thunk} from "redux-thunk";
 import {
   createReservationGroupReducer,
   editReservationGroupReducer,
   deleteReservationGroupReducer,
   getReservationGroupReducer,
+  getReservationGroupByIdReducer,
+  editReservationGroupFlagReducer,
+  checkForDuplicatesReducer
 } from "./reducers/ReservationGroupReducer";
 
 const middleware = [thunk];
@@ -14,8 +17,11 @@ const rootReducer = combineReducers({
     editReservationGroup: editReservationGroupReducer,
     deleteReservationGroup: deleteReservationGroupReducer,
     getReservationGroup: getReservationGroupReducer,
+    getReservationGroupById: getReservationGroupByIdReducer,
+    editReservationGroupFlag: editReservationGroupFlagReducer,
+    checkForDuplicates: checkForDuplicatesReducer
 });
 
-const store = createStore(rootReducer, applyMiddleware(...middleware));
+export const store = createStore(rootReducer, applyMiddleware(...middleware));
 
-export default store;
+
