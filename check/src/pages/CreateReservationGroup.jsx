@@ -5,9 +5,10 @@ import FormButton from "../components/FormButton";
 import { Row, Col, Table } from "react-bootstrap";
 import { toast } from "react-toastify";
 import { Form } from "react-bootstrap";
-import React, { useState } from "react";
-import { useDispatch } from "react-redux";
+import React, { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { createReservationGroup } from "../store/actions/ReservationGroupActions";
+import { checkForDuplicate } from "../store/actions/ReservationGroupActions";
 
 const CreateReservationGroup = () => {
   const dispatch = useDispatch();
@@ -15,6 +16,19 @@ const CreateReservationGroup = () => {
   const [groupName, setGroupName] = useState("");
   const [groupId, setGroupId] = useState("");
   const [submittedData, setSubmittedData] = useState(null);
+  const isDuplicated = useSelector(
+    (state) => state.checkForDuplicates.checkDuplicate
+  );
+  const [buttonFlag, setButtonFlag] = useState(true);
+
+  useEffect(() => {
+    if (isDuplicated) {
+      console.error("Reservation group Id already exists");
+      setButtonFlag(true);
+    } else {
+      setButtonFlag(false);
+    }
+  }, [isDuplicated]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,15 +38,10 @@ const CreateReservationGroup = () => {
         groupId: groupId.toString(),
         groupName: groupName,
       };
+      //dispatch(checkForDuplicate(data.groupId));
+      //console.log("isDuplicated", isDuplicated);
 
-      try {
-        dispatch(createReservationGroup(data));
-        toast.success("Reservation group created successfully!");
-        // Rest of your code for success handling
-      } catch (error) {
-        toast.error("An error occurred. Please try again later.");
-        // Handle the error, you might want to log it or display a message
-      }
+      dispatch(createReservationGroup(data));
 
       // Set the submitted data for rendering
       setSubmittedData({
@@ -43,6 +52,8 @@ const CreateReservationGroup = () => {
       //new
       setGroupId("");
       setGroupName("");
+    } else {
+      toast.error("please fill in all the fields");
     }
   };
 
@@ -60,7 +71,10 @@ const CreateReservationGroup = () => {
                 className="textField custom-textfield"
                 value={groupId}
                 label="GroupId"
-                onChange={(e) => setGroupId(e.target.value)}
+                onChange={(e) => {
+                  setGroupId(e.target.value);
+                  dispatch(checkForDuplicate(e.target.value));
+                }}
               />
               <TextField
                 className="textField custom-textfield"
@@ -72,8 +86,15 @@ const CreateReservationGroup = () => {
               <FormButton
                 type="submit"
                 text="Submit"
-                className="button-style"
+                className={`button-style ${
+                  isDuplicated ? "error-textfield" : ""
+                }`}
+                disabled={buttonFlag}
               />
+
+              {isDuplicated && (
+                <div className="error-message">Error: Invalid input</div>
+              )}
             </Form>
             <div className="table-custom">
               {submittedData && (

@@ -189,7 +189,7 @@ export const getReservationGroupByIdReducer = (
 };
 
 export const checkForDuplicatesReducer = (
-  state = initialState.checkDuplicate,
+  state = {checkDuplicate:initialState.checkDuplicate},
   action
 ) => {
   switch (action.type) {

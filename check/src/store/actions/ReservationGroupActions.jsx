@@ -117,12 +117,12 @@ export const checkForDuplicate = (id) => async (dispatch) => {
     const response = await axios.get(
       `${BASE_URL}${RESERVATION_GROUP}?groupId=${id}`
     );
-    console.log("response", response.data);
-
+    console.log("response", response.data.length);
+    if (response.status === 200){
     dispatch({
       type: "CHECK_DUPLICATE_RESERVATION_GROUP_ID",
       payload: response.data.length > 0,
-    });
+    });}
   } catch (error) {
     dispatch({
       type: "CHECK_DUPLICATE_RESERVATION_GROUP_ID_FAILURE",

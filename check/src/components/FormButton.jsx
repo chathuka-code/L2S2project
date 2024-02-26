@@ -1,10 +1,10 @@
 import React from "react";
 import { Container, Button, Col, Row } from "react-bootstrap";
 
-const FormButton = ({ className, type, onClick, text }) => {
+const FormButton = ({ className, type, onClick, text, disabled }) => {
   return (
     
-    <Button className={className} type={type} onClick={onClick}>
+    <Button className={className} type={type} onClick={onClick} disabled={disabled}>
       {text}
     </Button>
     
