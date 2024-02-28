@@ -9,7 +9,7 @@ const TextField = ({ label, disabled, type, className, value, onChange }) => {
         <Row className="mb-3">
           <Col sm={2} />
           <Col sm={7}>
-            <Form.Group className="row align-items-center">
+            <Form.Group className="row align-items-center" >
               <Form.Label column sm="2" >
                 {label}:
               </Form.Label>
@@ -17,9 +17,10 @@ const TextField = ({ label, disabled, type, className, value, onChange }) => {
                 <Form.Control
                   disabled={disabled}
                   type={type}
-                  className={className}
+                  className={`custom-no-focus ${className}`}
                   value={value}
                   onChange={onChange}
+                  
                 />
               </Col>
             </Form.Group>

@@ -19,7 +19,7 @@ const CreateReservationGroup = () => {
   const isDuplicated = useSelector(
     (state) => state.checkForDuplicates.checkDuplicate
   );
-  const [buttonFlag, setButtonFlag] = useState(true);
+  const [buttonFlag, setButtonFlag] = useState(false);
 
   useEffect(() => {
     if (isDuplicated) {
@@ -68,7 +68,9 @@ const CreateReservationGroup = () => {
             <h6 className="title">Create Reservation Group</h6>
             <Form onSubmit={handleSubmit} className="myForm">
               <TextField
-                className="textField custom-textfield"
+                className={`textField custom-textfield ${
+                  isDuplicated || groupId.length > 8 ? "error-textfield" : ""
+                }`}
                 value={groupId}
                 label="GroupId"
                 onChange={(e) => {
@@ -86,14 +88,16 @@ const CreateReservationGroup = () => {
               <FormButton
                 type="submit"
                 text="Submit"
-                className={`button-style ${
-                  isDuplicated ? "error-textfield" : ""
-                }`}
-                disabled={buttonFlag}
+                className="button-style"
+                disabled={buttonFlag || groupId.length > 8}
               />
 
               {isDuplicated && (
-                <div className="error-message">Error: Invalid input</div>
+                <div className="error-message">Error: ID already exists</div>
+              )}
+
+              {groupId.length > 8 && (
+                <div className="error-message">Error: Group ID cannot exceed 8 characters</div>
               )}
             </Form>
             <div className="table-custom">

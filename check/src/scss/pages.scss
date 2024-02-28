@@ -115,9 +115,14 @@
 
 
 .error-textfield {
-  border-color: red;
+  border-color: $error-color !important; /* Set the border color to red for error state */
 }
 
 .error-message {
-  color: red;
+  color: $error-color;
+}
+
+.custom-no-focus {
+  outline: none !important;
+  box-shadow: none !important;
 }

@@ -6,7 +6,7 @@ const initialState = {
   fetchReservationGroup: [],
   fetchReservationGroupId: [],
   editReservationGroupFlag: false,
-  checkDuplicate: true,
+  checkDuplicate: false,
   createError: null,
   editError: null,
   deleteError: null,
