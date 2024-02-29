@@ -1,129 +1,39 @@
 {
   "groupcreation": [
     {
-      "id": "fc0c",
-      "groupId": "85",
-      "groupName": "ecewrg"
-    },
-    {
       "id": "520e",
-      "groupId": "75",
+      "groupId": "1002",
       "groupName": "wfexrc"
     },
     {
       "id": "b408",
-      "groupId": "102",
-      "groupName": "wfceg"
+      "groupId": "1003",
+      "groupName": "fu4hmiux"
     },
     {
       "id": "ad76",
-      "groupId": "65",
+      "groupId": "1004",
       "groupName": "exduwq"
     },
     {
       "id": "88e0",
-      "groupId": "103",
+      "groupId": "1005",
       "groupName": "eecewg"
     },
     {
-      "id": "9712",
-      "groupId": "103",
-      "groupName": "fercfr"
+      "id": "3e7e",
+      "groupId": "1006",
+      "groupName": "tables"
     },
     {
-      "id": "9d89",
-      "groupId": "105",
-      "groupName": "gecgt"
+      "id": "4372",
+      "groupId": "1007",
+      "groupName": "ground"
     },
     {
-      "id": "931e",
-      "groupId": "103",
-      "groupName": "gctwg"
-    },
-    {
-      "id": "2b77",
-      "groupId": "104",
-      "groupName": "rercgt"
-    },
-    {
-      "id": "03dd",
-      "groupId": "110",
-      "groupName": "vcretr"
-    },
-    {
-      "id": "a28d",
-      "groupId": "104",
-      "groupName": "c4gg3"
-    },
-    {
-      "id": "1ec7",
-      "groupId": "100",
-      "groupName": "gvertvcb"
-    },
-    {
-      "id": "9d90",
-      "groupId": "12",
-      "groupName": "xfrxxxxxxxxxxxx"
-    },
-    {
-      "id": "ef6c",
-      "groupId": "1234",
-      "groupName": "rctrew"
-    },
-    {
-      "id": "c69d",
-      "groupId": "1234",
-      "groupName": "xyz"
-    },
-    {
-      "id": "5bab",
-      "groupId": "65",
-      "groupName": "ecttx"
-    },
-    {
-      "id": "960e",
-      "groupId": "65",
-      "groupName": "rvhrtyf"
-    },
-    {
-      "id": "be41",
-      "groupId": "65",
-      "groupName": "rcsgdtg"
-    },
-    {
-      "id": "df0d",
-      "groupId": "65",
-      "groupName": "ggred"
-    },
-    {
-      "id": "139b",
-      "groupId": "650",
-      "groupName": "rgergtg"
-    },
-    {
-      "id": "342b",
-      "groupId": "65",
-      "groupName": "5tdg"
-    },
-    {
-      "id": "6513",
-      "groupId": "12345",
-      "groupName": "ewde"
-    },
-    {
-      "id": "867c",
-      "groupId": "85",
-      "groupName": "erdgtg"
-    },
-    {
-      "id": "626b",
-      "groupId": "123456",
-      "groupName": "fere"
-    },
-    {
-      "id": "4db8",
-      "groupId": "8",
-      "groupName": "rcfggc"
+      "id": "5b2a",
+      "groupId": "1008",
+      "groupName": "vehicle"
     }
   ]
 }

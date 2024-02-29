@@ -26,6 +26,7 @@ const ReservationGroupList = () => {
   const fetchReservationGroupData = useSelector(
     (state) => state.getReservationGroup.fetchReservationGroup
   );
+  const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
     const fetchData = async () => {
@@ -44,6 +45,10 @@ const ReservationGroupList = () => {
 
     setSelectedId(event.target.checked ? identifier : "");
   };
+
+  const filteredData = fetchReservationGroupData.filter(item =>
+    item.groupId.toString().includes(searchTerm)
+  );
 
   const confirmDelete = () => {
     try {
@@ -82,6 +87,10 @@ const ReservationGroupList = () => {
     dispatch(handleEdit());
   };
 
+  const handleSearchChange = (e) => {
+    setSearchTerm(e.target.value);
+  };
+
   return (
     <>
       <Header className="header"></Header>
@@ -96,6 +105,13 @@ const ReservationGroupList = () => {
                 Delete
               </Button>
             </Form>
+            <input
+              type="text"
+              placeholder="Search by GroupId"
+              value={searchTerm}
+              onChange={handleSearchChange}
+            />
+            
           </h6>
           <div
             className="table-custom"
@@ -110,7 +126,7 @@ const ReservationGroupList = () => {
                 </tr>
               </tbody>
               <tbody>
-                {fetchReservationGroupData.map((item) => (
+                {filteredData.map((item) => (
                   <tr key={item.groupId}>
                     <td>
                       <Form.Check

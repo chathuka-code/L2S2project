@@ -12,6 +12,7 @@ import { fetchReservationGroupsById } from "../store/actions/ReservationGroupAct
 import { editReservationGroup } from "../store/actions/ReservationGroupActions";
 import { handleEdit } from "../store/actions/ReservationGroupActions";
 import { deleteReservationGroup } from "../store/actions/ReservationGroupActions";
+import {fetchReservationGroups} from "../store/actions/ReservationGroupActions";
 
 const ManageReservationGroups = () => {
   const { id } = useParams();
@@ -25,6 +26,10 @@ const ManageReservationGroups = () => {
   );
   const editFlagData = useSelector(
     (state) => state.editReservationGroupFlag.editReservationGroupFlag
+  );
+  const [searchTerm, setSearchTerm] = useState('');
+  const dataForSearch = useSelector(
+    (state) => state.getReservationGroup.fetchReservationGroup
   );
 
   useEffect(() => {
@@ -87,6 +92,17 @@ const ManageReservationGroups = () => {
   const handleAddEvent = () => {
     navigate(`/createReservationGroup`);
   };
+  const handleSearch=()=>{
+    dispatch(fetchReservationGroups())
+
+    try{
+    const result = dataForSearch.find(item => item.groupId === searchTerm);
+  
+    navigate(`/managereservationgroups/${result.id}`);
+  }catch (error) {
+    console.error("Error fetching data:", error);
+  }
+}
 
   return (
     <>
@@ -95,6 +111,13 @@ const ManageReservationGroups = () => {
         <NaviBar></NaviBar>
         <Col sm={2} />
         <Col sm={10}>
+          <input
+            type="text"
+            placeholder="Search by GroupId"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+           <button onClick={handleSearch}>Search</button>
           <div className="form-container">
             <h6 className="title">
               Manage Reservation Group

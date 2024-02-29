@@ -2,7 +2,7 @@ import React from "react";
 import { Form } from "react-bootstrap";
 import { Container, Row, Col } from "react-bootstrap";
 
-const TextField = ({ label, disabled, type, className, value, onChange }) => {
+const TextField = ({ label, disabled, type, className, value, onChange, maxLength }) => {
   return (
     <>
       <Container >
@@ -20,6 +20,7 @@ const TextField = ({ label, disabled, type, className, value, onChange }) => {
                   className={`custom-no-focus ${className}`}
                   value={value}
                   onChange={onChange}
+                  maxLength={maxLength}
                   
                 />
               </Col>

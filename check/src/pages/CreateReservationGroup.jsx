@@ -38,10 +38,10 @@ const CreateReservationGroup = () => {
         groupId: groupId.toString(),
         groupName: groupName,
       };
-      //dispatch(checkForDuplicate(data.groupId));
-      //console.log("isDuplicated", isDuplicated);
+      
 
       dispatch(createReservationGroup(data));
+      toast.success("Reservation group created successfully");
 
       // Set the submitted data for rendering
       setSubmittedData({
@@ -69,7 +69,7 @@ const CreateReservationGroup = () => {
             <Form onSubmit={handleSubmit} className="myForm">
               <TextField
                 className={`textField custom-textfield ${
-                  isDuplicated || groupId.length > 8 ? "error-textfield" : ""
+                  isDuplicated ? "error-textfield" : ""
                 }`}
                 value={groupId}
                 label="GroupId"
@@ -77,6 +77,7 @@ const CreateReservationGroup = () => {
                   setGroupId(e.target.value);
                   dispatch(checkForDuplicate(e.target.value));
                 }}
+                maxLength={8}
               />
               <TextField
                 className="textField custom-textfield"
@@ -89,16 +90,14 @@ const CreateReservationGroup = () => {
                 type="submit"
                 text="Submit"
                 className="button-style"
-                disabled={buttonFlag || groupId.length > 8}
+                disabled={buttonFlag}
               />
 
               {isDuplicated && (
                 <div className="error-message">Error: ID already exists</div>
               )}
 
-              {groupId.length > 8 && (
-                <div className="error-message">Error: Group ID cannot exceed 8 characters</div>
-              )}
+              
             </Form>
             <div className="table-custom">
               {submittedData && (
