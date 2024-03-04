@@ -1,19 +1,16 @@
 import React from "react";
 
-import { Container} from "react-bootstrap";
+import { Container } from "react-bootstrap";
 import "./scss/pages.scss";
 import CreateReservationGroup from "./pages/CreateReservationGroup";
 import ReservationGroupList from "./pages/ReservationGroupList";
 import ManageReservationGroups from "./pages/ManageReservationGroups";
+import CreateReservationItem from "./pages/CreateReservationItem";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer } from "react-toastify";
 
-
-
-
 function App() {
-  
   return (
     <Container fluid>
       <Router>
@@ -37,6 +34,11 @@ function App() {
             exact
             path="/managereservationgroups"
             element={<ManageReservationGroups />}
+          />
+          <Route
+            exact
+            path="/createreservationitem"
+            element={<CreateReservationItem />}
           />
         </Routes>
       </Router>

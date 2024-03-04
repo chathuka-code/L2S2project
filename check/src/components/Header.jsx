@@ -7,7 +7,7 @@ const Header = ({ className }) => {
     <div>
       <Row>
         <Col md={12} xs={12} sm={12} lg={12} xl={12} className={className}>
-          Column 1
+          
         </Col>
       </Row>
     </div>

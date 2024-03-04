@@ -1,16 +1,6 @@
 {
   "groupcreation": [
     {
-      "id": "520e",
-      "groupId": "1002",
-      "groupName": "wfexrc"
-    },
-    {
-      "id": "b408",
-      "groupId": "1003",
-      "groupName": "fu4hmiux"
-    },
-    {
       "id": "ad76",
       "groupId": "1004",
       "groupName": "exduwq"
@@ -33,6 +23,11 @@
     {
       "id": "5b2a",
       "groupId": "1008",
+      "groupName": "vehicle"
+    },
+    {
+      "id": "0ca8",
+      "groupId": "1009",
       "groupName": "vehicle"
     }
   ]
