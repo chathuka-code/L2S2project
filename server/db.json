@@ -1,11 +1,6 @@
 {
   "groupcreation": [
     {
-      "id": "ad76",
-      "groupId": "1004",
-      "groupName": "exduwq"
-    },
-    {
       "id": "88e0",
       "groupId": "1005",
       "groupName": "eecewg"
@@ -18,17 +13,61 @@
     {
       "id": "4372",
       "groupId": "1007",
-      "groupName": "ground"
-    },
-    {
-      "id": "5b2a",
-      "groupId": "1008",
-      "groupName": "vehicle"
+      "groupName": "cricket ground"
     },
     {
       "id": "0ca8",
       "groupId": "1009",
       "groupName": "vehicle"
+    },
+    {
+      "id": "c940",
+      "groupId": "1010",
+      "groupName": "test"
+    },
+    {
+      "id": "1ceb",
+      "groupId": "1011",
+      "groupName": "sports"
     }
-  ]
+  ],
+  "itemcreation": [
+    {
+      "id": "6641",
+      "itemId": "1001",
+      "itemName": "gym",
+      "timeSlotType": "Defined",
+      "noOfSlots": "5",
+      "slotDurationType": "Customized",
+      "durationPerSlot": "1",
+      "noOfReservations": "2",
+      "capacity": "50",
+      "reservationGroup": "1ceb"
+    },
+    {
+      "id": "3f85",
+      "itemId": "1002",
+      "itemName": "table1",
+      "timeSlotType": "Defined",
+      "noOfSlots": 5,
+      "slotDurationType": "Customized",
+      "durationPerSlot": 1,
+      "noOfReservations": 10,
+      "capacity": 50,
+      "reservationGroup": "3e7e"
+    },
+    {
+      "id": "6f68",
+      "itemId": "1003",
+      "itemName": "cricket",
+      "timeSlotType": "Flexible",
+      "noOfSlots": 50,
+      "slotDurationType": "Customized",
+      "durationPerSlot": 12,
+      "noOfReservations": 50,
+      "capacity": 12,
+      "reservationGroup": "4372"
+    }
+  ],
+  "timeslotsitem": []
 }

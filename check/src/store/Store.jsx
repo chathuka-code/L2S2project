@@ -7,8 +7,12 @@ import {
   getReservationGroupReducer,
   getReservationGroupByIdReducer,
   editReservationGroupFlagReducer,
-  checkForDuplicatesReducer
+  checkForDuplicatesReducer,
+  
 } from "./reducers/ReservationGroupReducer";
+import {
+  createReservationItemReducer,
+} from "./reducers/ReservationItemReducer";
 
 const middleware = [thunk];
 
@@ -19,7 +23,8 @@ const rootReducer = combineReducers({
     getReservationGroup: getReservationGroupReducer,
     getReservationGroupById: getReservationGroupByIdReducer,
     editReservationGroupFlag: editReservationGroupFlagReducer,
-    checkForDuplicates: checkForDuplicatesReducer
+    checkForDuplicates: checkForDuplicatesReducer,
+    createReservationItem: createReservationItemReducer,
 });
 
 export const store = createStore(rootReducer, applyMiddleware(...middleware));
