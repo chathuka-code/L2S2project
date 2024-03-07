@@ -1,5 +1,5 @@
 import axios from "axios";
-import { RESERVATION_ITEM } from "../../utils/constants.js";
+import { RESERVATION_ITEM } from "../../utils/Constants.js";
 
 const BASE_URL = process.env.REACT_APP_BASE_URL;
 

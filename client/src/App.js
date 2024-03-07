@@ -22,7 +22,7 @@ function App() {
           />
           <Route
             exact
-            path="/reservationgrouplist"
+            path="/"
             element={<ReservationGroupList />}
           />
           <Route

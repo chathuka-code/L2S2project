@@ -67,6 +67,18 @@
       "noOfReservations": 50,
       "capacity": 12,
       "reservationGroup": "4372"
+    },
+    {
+      "id": "c182",
+      "itemId": "1004",
+      "itemName": "xyz",
+      "timeSlotType": "Flexible",
+      "noOfSlots": null,
+      "slotDurationType": "",
+      "durationPerSlot": null,
+      "noOfReservations": 12,
+      "capacity": 12,
+      "reservationGroup": "3e7e"
     }
   ],
   "timeslotsitem": []
