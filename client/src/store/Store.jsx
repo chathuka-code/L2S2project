@@ -12,6 +12,7 @@ import {
 } from "./reducers/ReservationGroupReducer";
 import {
   createReservationItemReducer,
+  createTimeSlotReducer
 } from "./reducers/ReservationItemReducer";
 
 const middleware = [thunk];
@@ -25,6 +26,7 @@ const rootReducer = combineReducers({
     editReservationGroupFlag: editReservationGroupFlagReducer,
     checkForDuplicates: checkForDuplicatesReducer,
     createReservationItem: createReservationItemReducer,
+    createTimeSlot: createTimeSlotReducer,
 });
 
 export const store = createStore(rootReducer, applyMiddleware(...middleware));

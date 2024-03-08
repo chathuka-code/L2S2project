@@ -11,11 +11,15 @@ import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
 import { fetchReservationGroups } from "../store/actions/ReservationGroupActions";
 import { createReservationItem } from "../store/actions/ReservationItemActions";
+import { createTimeSlots } from "../store/actions/ReservationItemActions";
 
 const CreateReservationItem = () => {
   const dispatch = useDispatch();
   const fetchReservationGroupDataForTheForm = useSelector(
     (state) => state.getReservationGroup.fetchReservationGroup
+  );
+  const itemIdForTheTimeSlots = useSelector(
+    (state) => state.createReservationItem.createReservationItem.id
   );
   const [itemName, setItemName] = useState("");
   const [itemId, setItemId] = useState("");
@@ -34,6 +38,8 @@ const CreateReservationItem = () => {
   const [startTime, setStartTime] = useState("");
   const [endTime, setEndTime] = useState("");
 
+  const [inputValues, setInputValues] = useState([]);
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -46,12 +52,51 @@ const CreateReservationItem = () => {
     fetchData();
   }, [dispatch]);
 
+  useEffect(() => {
+    if (!(itemIdForTheTimeSlots === "")) {
+      const data = inputValues.map((value) => ({
+        ...value,
+        itemId: itemIdForTheTimeSlots,
+      }));
+      data.forEach((value) => {
+        dispatch(createTimeSlots(value));
+      });
+    }
+  }, [dispatch, itemIdForTheTimeSlots]);
+
+  const setToInitialState=()=>{
+    setItemName("");
+    setItemId("");
+    setTimeSlotType("");
+    setNoOfSlots("");
+    setSlotDurationType("");
+    setDurationPerSlot("");
+    setNoOfReservations("");
+    setCapacity("");
+    setReservationGroup("");
+    setIsFlexible(true);
+    setIsNoOfSlots(true);
+    setIsCustomized(false);
+    setIsDurationPerSlot(true);
+
+  }
+  const handleInputChange = (e) => {
+    const numberOfObjects = parseInt(e, 10);
+    const newArray = Array.from({ length: numberOfObjects }, () => ({
+      startTime: "",
+      endTime: "",
+      itemId: itemIdForTheTimeSlots,
+    }));
+    setInputValues(newArray);
+  };
+  //to handle the submit request
   const handleSelectChange = (e) => {
     setReservationGroup(e.target.value);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     const data = {
       itemId: itemId.toString(),
       itemName: itemName,
@@ -65,8 +110,32 @@ const CreateReservationItem = () => {
     };
 
     try {
-      dispatch(createReservationItem(data));
-      toast.success("Reservation Item created successfully");
+      if (
+        itemId &&
+        itemName &&
+        timeSlotType &&
+        noOfReservations &&
+        capacity &&
+        reservationGroup
+      ) {
+        if (isFlexible) {
+          dispatch(createReservationItem(data));
+          toast.success("Reservation Item created successfully");
+          setToInitialState();
+        } else if (isCustomized && noOfSlots) {
+          dispatch(createReservationItem(data));
+          toast.success("Reservation Item created successfully");
+          setToInitialState();
+        } else if (durationPerSlot) {
+          dispatch(createReservationItem(data));
+          toast.success("Reservation Item created successfully");
+          setToInitialState();
+        } else {
+          toast.error("Please fill in the required fields");
+        }
+      } else {
+        toast.error("Please fill in the required fields");
+      }
     } catch (error) {
       toast.error("An error occurred");
     }
@@ -108,6 +177,7 @@ const CreateReservationItem = () => {
               <Form.Label className="d-inline-block mr-2">Item ID:</Form.Label>
               <Form.Control
                 type="text"
+                value={itemId}
                 onChange={(e) => {
                   setItemId(e.target.value);
                 }}
@@ -120,6 +190,7 @@ const CreateReservationItem = () => {
                 onChange={(e) => {
                   setItemName(e.target.value);
                 }}
+                value={itemName}
               />
               <Form.Group controlId="formRadio">
                 <Form.Label className="d-inline-block mr-2">
@@ -148,6 +219,8 @@ const CreateReservationItem = () => {
                     onChange={(e) => {
                       setTimeSlotType(e.target.value);
                       setIsFlexible(true);
+                      setNoOfSlots("");
+                      setDurationPerSlot("");
                     }}
                   />
                 </div>
@@ -169,7 +242,9 @@ const CreateReservationItem = () => {
                     onChange={(e) => {
                       setSlotDurationType(e.target.value);
                       setIsCustomized(true);
-                      setDurationPerSlot(e.target.checked ? '' : durationPerSlot);
+                      setDurationPerSlot(
+                        e.target.checked ? "" : durationPerSlot
+                      );
                     }}
                   />
                   <Form.Check
@@ -192,9 +267,11 @@ const CreateReservationItem = () => {
               </Form.Label>
               <Form.Control
                 type="text"
+                value={noOfSlots}
                 onChange={(e) => {
                   setNoOfSlots(e.target.value);
                   setIsNoOfSlots(e.target.value === "");
+                  handleInputChange(e.target.value);
                 }}
                 disabled={isFlexible}
               />
@@ -215,6 +292,7 @@ const CreateReservationItem = () => {
               </Form.Label>
               <Form.Control
                 type="text"
+                value={noOfReservations}
                 onChange={(e) => setNoOfReservations(e.target.value)}
               />
               <Form.Label className="d-inline-block mr-2">Capacity:</Form.Label>
@@ -223,6 +301,7 @@ const CreateReservationItem = () => {
                 onChange={(e) => {
                   setCapacity(e.target.value);
                 }}
+                value={capacity}
               />
               <FormButton
                 type="submit"
@@ -238,9 +317,39 @@ const CreateReservationItem = () => {
               disabled={
                 isCustomized
                   ? isFlexible || isNoOfSlots || !isCustomized
-                  : isFlexible || isNoOfSlots || isCustomized || isDurationPerSlot
+                  : isFlexible ||
+                    isNoOfSlots ||
+                    isCustomized ||
+                    isDurationPerSlot
               }
-            ></Tab>
+            >
+              {inputValues.map((value, index) => (
+                <React.Fragment key={index}>
+                  <Form.Group controlId={`form_${index}`} className="d-flex">
+                    <Form.Control
+                      type="time"
+                      onChange={(e) => {
+                        const newValues = [...inputValues];
+                        newValues[index].startTime = e.target.value;
+                        setInputValues(newValues);
+                      }}
+                      className="mr-2"
+                    />
+                    <span className="align-self-center">TO</span>
+                    <Form.Control
+                      type="time"
+                      onChange={(e) => {
+                        const newValues = [...inputValues];
+                        newValues[index].endTime = e.target.value;
+                        setInputValues(newValues);
+                      }}
+                      className="ml-2"
+                    />
+                  </Form.Group>
+                  <br />
+                </React.Fragment>
+              ))}
+            </Tab>
           </Tabs>
         </Col>
       </Row>
