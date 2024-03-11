@@ -1,7 +1,7 @@
 import Header from "../components/Header";
 import NaviBar from "../components/NaviBar";
 import FormButton from "../components/FormButton";
-import { Row, Col, Table } from "react-bootstrap";
+import { Row, Col } from "react-bootstrap";
 import { toast } from "react-toastify";
 import { Form } from "react-bootstrap";
 import React, { useState, useEffect } from "react";
@@ -64,6 +64,7 @@ const CreateReservationItem = () => {
       data.forEach((value) => {
         dispatch(createTimeSlots(value));
       });
+      setInputValues([]);
     }
   }, [dispatch, itemIdForTheTimeSlots]);
 
@@ -108,6 +109,7 @@ const CreateReservationItem = () => {
     setIsNoOfSlots(true);
     setIsCustomized(false);
     setIsDurationPerSlot(true);
+    
   };
 
   //to handle the values of the time slots

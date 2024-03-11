@@ -24,6 +24,11 @@
       "id": "1ceb",
       "groupId": "1011",
       "groupName": "sports"
+    },
+    {
+      "id": "de9c",
+      "groupId": "1000",
+      "groupName": "film"
     }
   ],
   "itemcreation": [
@@ -170,6 +175,54 @@
       "noOfReservations": 10,
       "capacity": 10,
       "reservationGroup": "3e7e"
+    },
+    {
+      "id": "24d8",
+      "itemId": "1234",
+      "itemName": "xyz",
+      "timeSlotType": "Defined",
+      "noOfSlots": 2,
+      "slotDurationType": "Fixed",
+      "duration": 1,
+      "noOfReservations": 10,
+      "capacity": 10,
+      "reservationGroup": "de9c"
+    },
+    {
+      "id": "46ae",
+      "itemId": "10101",
+      "itemName": "avatar",
+      "timeSlotType": "Defined",
+      "noOfSlots": 2,
+      "slotDurationType": "Fixed",
+      "duration": 1,
+      "noOfReservations": 5,
+      "capacity": 5,
+      "reservationGroup": "de9c"
+    },
+    {
+      "id": "7bec",
+      "itemId": "123456",
+      "itemName": "king",
+      "timeSlotType": "Defined",
+      "noOfSlots": 2,
+      "slotDurationType": "Fixed",
+      "duration": 2,
+      "noOfReservations": 12,
+      "capacity": 12,
+      "reservationGroup": "de9c"
+    },
+    {
+      "id": "14d2",
+      "itemId": "157458",
+      "itemName": "check",
+      "timeSlotType": "Defined",
+      "noOfSlots": 2,
+      "slotDurationType": "Fixed",
+      "duration": 1,
+      "noOfReservations": 2,
+      "capacity": 2,
+      "reservationGroup": "de9c"
     }
   ],
   "timeslotsitem": [
@@ -368,436 +421,34 @@
       "itemId": "1a7f"
     },
     {
-      "id": "5f6c",
+      "id": "89cd",
       "startTime": "18:19",
       "endTime": "19:20",
       "itemId": "1a7f"
     },
     {
-      "id": "a564",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
+      "id": "3e0a",
+      "startTime": "19:08",
+      "endTime": "21:08",
+      "itemId": "7bec"
     },
     {
-      "id": "3a62",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
+      "id": "f894",
+      "startTime": "20:08",
+      "endTime": "22:08",
+      "itemId": "7bec"
     },
     {
-      "id": "5a75",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
+      "id": "8061",
+      "startTime": "19:17",
+      "endTime": "20:17",
+      "itemId": "14d2"
     },
     {
-      "id": "90ff",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "f41b",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "bce7",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "1daf",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "4561",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "4be8",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "84e2",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "fb2c",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "1a73",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "e0d4",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "d9ad",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "6c9b",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "88fa",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "c648",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "3eb0",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "ae81",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "8532",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "e6a6",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "8d2b",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "3d25",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "6057",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "b90b",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "5e87",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "9a98",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "a7d0",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "c00b",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "23cc",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "75f4",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "0d8b",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "5860",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "62f1",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "de53",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "4e62",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "d469",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "fc3f",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "4bd2",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "8cbd",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "fcfd",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "feb4",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "03cb",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "51b8",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "cedb",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "6a94",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "3296",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "a85f",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "e405",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "d99f",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "054f",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "6be4",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "f49c",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "9e81",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "0bbe",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "41ac",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "5c06",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "b59c",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "330e",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "1780",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "61f8",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "a2d0",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "d3ad",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "b3ad",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "2960",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "a86d",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "4cdd",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "5571",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "441d",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "cf5f",
-      "startTime": "18:19",
-      "endTime": "19:20",
-      "itemId": "1a7f"
-    },
-    {
-      "id": "5726",
-      "startTime": "19:20",
-      "endTime": "20:20",
-      "itemId": "1a7f"
+      "id": "5d68",
+      "startTime": "20:17",
+      "endTime": "21:17",
+      "itemId": "14d2"
     }
   ]
 }
