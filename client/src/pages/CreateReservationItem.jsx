@@ -1,4 +1,3 @@
-import TextField from "../components/TextField";
 import Header from "../components/Header";
 import NaviBar from "../components/NaviBar";
 import FormButton from "../components/FormButton";
@@ -12,6 +11,7 @@ import Tabs from "react-bootstrap/Tabs";
 import { fetchReservationGroups } from "../store/actions/ReservationGroupActions";
 import { createReservationItem } from "../store/actions/ReservationItemActions";
 import { createTimeSlots } from "../store/actions/ReservationItemActions";
+import { checkForDuplicate } from "../store/actions/ReservationItemActions";
 
 const CreateReservationItem = () => {
   const dispatch = useDispatch();
@@ -21,12 +21,15 @@ const CreateReservationItem = () => {
   const itemIdForTheTimeSlots = useSelector(
     (state) => state.createReservationItem.createReservationItem.id
   );
+  const isDuplicated = useSelector(
+    (state) => state.checkForDuplicatesItem.checkDuplicate
+  );
   const [itemName, setItemName] = useState("");
   const [itemId, setItemId] = useState("");
   const [timeSlotType, setTimeSlotType] = useState("");
   const [noOfSlots, setNoOfSlots] = useState("");
   const [slotDurationType, setSlotDurationType] = useState("");
-  const [durationPerSlot, setDurationPerSlot] = useState("");
+
   const [noOfReservations, setNoOfReservations] = useState("");
   const [capacity, setCapacity] = useState("");
   const [reservationGroup, setReservationGroup] = useState("");
@@ -34,9 +37,9 @@ const CreateReservationItem = () => {
   const [isNoOfSlots, setIsNoOfSlots] = useState(true);
   const [isCustomized, setIsCustomized] = useState(false);
   const [isDurationPerSlot, setIsDurationPerSlot] = useState(true);
+  const [buttonFlag, setButtonFlag] = useState(false);
 
-  const [startTime, setStartTime] = useState("");
-  const [endTime, setEndTime] = useState("");
+  const [duration, setDuration] = useState("");
 
   const [inputValues, setInputValues] = useState([]);
 
@@ -64,13 +67,40 @@ const CreateReservationItem = () => {
     }
   }, [dispatch, itemIdForTheTimeSlots]);
 
-  const setToInitialState=()=>{
+  useEffect(() => {
+    if (isDuplicated) {
+      console.error("Reservation group Id already exists");
+      setButtonFlag(true);
+    } else {
+      setButtonFlag(false);
+    }
+  }, [isDuplicated]);
+
+  //time slot value management
+  const addDurationToStartTime = (startTime, duration) => {
+    const [startHours, startMinutes] = startTime.split(":").map(Number);
+    const [durationHours, durationMinutes] = duration.split(":").map(Number);
+
+    const totalHours = startHours + durationHours;
+    const totalMinutes = startMinutes + durationMinutes;
+
+    //handle overflow: if totalMinutes exceed 59, increment totalHours
+    const adjustedHours = totalHours + Math.floor(totalMinutes / 60);
+    const adjustedMinutes = totalMinutes % 60;
+
+    return `${adjustedHours < 10 ? "0" : ""}${adjustedHours}:${
+      adjustedMinutes < 10 ? "0" : ""
+    }${adjustedMinutes}`;
+  };
+
+  //after submission reset the form
+  const setToInitialState = () => {
     setItemName("");
     setItemId("");
     setTimeSlotType("");
     setNoOfSlots("");
     setSlotDurationType("");
-    setDurationPerSlot("");
+    setDuration("");
     setNoOfReservations("");
     setCapacity("");
     setReservationGroup("");
@@ -78,8 +108,9 @@ const CreateReservationItem = () => {
     setIsNoOfSlots(true);
     setIsCustomized(false);
     setIsDurationPerSlot(true);
+  };
 
-  }
+  //to handle the values of the time slots
   const handleInputChange = (e) => {
     const numberOfObjects = parseInt(e, 10);
     const newArray = Array.from({ length: numberOfObjects }, () => ({
@@ -89,11 +120,13 @@ const CreateReservationItem = () => {
     }));
     setInputValues(newArray);
   };
-  //to handle the submit request
+
+  //to handle the selection of the reservation group from the dropdown
   const handleSelectChange = (e) => {
     setReservationGroup(e.target.value);
   };
 
+  //to handle the submit request
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -103,12 +136,24 @@ const CreateReservationItem = () => {
       timeSlotType: timeSlotType,
       noOfSlots: parseInt(noOfSlots, 10),
       slotDurationType: slotDurationType,
-      durationPerSlot: parseInt(durationPerSlot, 10),
+      duration: parseInt(duration, 10),
       noOfReservations: parseInt(noOfReservations, 10),
       capacity: parseInt(capacity, 10),
       reservationGroup: reservationGroup,
     };
 
+    const isValidInput = inputValues.every((value) => {
+      //Check if startTime and endTime exist and are not null or empty
+      return (
+        value &&
+        value.startTime !== null &&
+        value.startTime.trim() !== "" &&
+        value.endTime !== null &&
+        value.endTime.trim() !== ""
+      );
+    });
+
+    //Check if all required fields are filled in
     try {
       if (
         itemId &&
@@ -122,11 +167,11 @@ const CreateReservationItem = () => {
           dispatch(createReservationItem(data));
           toast.success("Reservation Item created successfully");
           setToInitialState();
-        } else if (isCustomized && noOfSlots) {
+        } else if (isCustomized && noOfSlots && isValidInput) {
           dispatch(createReservationItem(data));
           toast.success("Reservation Item created successfully");
           setToInitialState();
-        } else if (durationPerSlot) {
+        } else if (duration && isValidInput) {
           dispatch(createReservationItem(data));
           toast.success("Reservation Item created successfully");
           setToInitialState();
@@ -158,158 +203,171 @@ const CreateReservationItem = () => {
             justify
           >
             <Tab eventKey="home" title="Item Basic Info">
-              <Form.Group controlId="">
-                <Form.Label>Reservation Group:</Form.Label>
+              <Form>
+                <Form.Group controlId="">
+                  <Form.Label>Reservation Group:</Form.Label>
+                  <Form.Control
+                    as="select"
+                    custom
+                    value={reservationGroup}
+                    onChange={handleSelectChange}
+                  >
+                    <option value="">Select...</option>
+                    {fetchReservationGroupDataForTheForm.map((group) => (
+                      <option key={group.id} value={group.id}>
+                        {group.groupName}
+                      </option>
+                    ))}
+                  </Form.Control>
+                </Form.Group>
+                <Form.Label className="d-inline-block mr-2">
+                  Item ID:
+                </Form.Label>
                 <Form.Control
-                  as="select"
-                  custom
-                  value={reservationGroup}
-                  onChange={handleSelectChange}
-                >
-                  <option value="">Select...</option>
-                  {fetchReservationGroupDataForTheForm.map((group) => (
-                    <option key={group.id} value={group.id}>
-                      {group.groupName}
-                    </option>
-                  ))}
-                </Form.Control>
-              </Form.Group>
-              <Form.Label className="d-inline-block mr-2">Item ID:</Form.Label>
-              <Form.Control
-                type="text"
-                value={itemId}
-                onChange={(e) => {
-                  setItemId(e.target.value);
-                }}
-              />
-              <Form.Label className="d-inline-block mr-2">
-                Item Name:
-              </Form.Label>
-              <Form.Control
-                type="text"
-                onChange={(e) => {
-                  setItemName(e.target.value);
-                }}
-                value={itemName}
-              />
-              <Form.Group controlId="formRadio">
+                  type="text"
+                  className={`textField custom-textfield ${
+                    isDuplicated ? "error-textfield" : ""
+                  }`}
+                  value={itemId}
+                  maxLength={8}
+                  onChange={(e) => {
+                    setItemId(e.target.value);
+                    dispatch(checkForDuplicate(e.target.value));
+                  }}
+                />
                 <Form.Label className="d-inline-block mr-2">
-                  Time Slot Type:
+                  Item Name:
                 </Form.Label>
-                <div className="form-check form-check-inline">
-                  <Form.Check
-                    inline
-                    type="radio"
-                    label="Defined"
-                    name="radioOptions"
-                    value="Defined"
-                    checked={timeSlotType === "Defined"}
-                    onChange={(e) => {
-                      setTimeSlotType(e.target.value);
-                      setIsFlexible(false);
-                    }}
-                  />
-                  <Form.Check
-                    inline
-                    type="radio"
-                    label="Flexible"
-                    name="radioOptions"
-                    value="Flexible"
-                    checked={timeSlotType === "Flexible"}
-                    onChange={(e) => {
-                      setTimeSlotType(e.target.value);
-                      setIsFlexible(true);
-                      setNoOfSlots("");
-                      setDurationPerSlot("");
-                    }}
-                  />
-                </div>
-              </Form.Group>
+                <Form.Control
+                  type="text"
+                  onChange={(e) => {
+                    setItemName(e.target.value);
+                  }}
+                  value={itemName}
+                />
+                <Form.Group controlId="formRadio">
+                  <Form.Label className="d-inline-block mr-2">
+                    Time Slot Type:
+                  </Form.Label>
+                  <div className="form-check form-check-inline">
+                    <Form.Check
+                      inline
+                      type="radio"
+                      label="Defined"
+                      name="radioOptions"
+                      value="Defined"
+                      checked={timeSlotType === "Defined"}
+                      onChange={(e) => {
+                        setTimeSlotType(e.target.value);
+                        setIsFlexible(false);
+                      }}
+                    />
+                    <Form.Check
+                      inline
+                      type="radio"
+                      label="Flexible"
+                      name="radioOptions"
+                      value="Flexible"
+                      checked={timeSlotType === "Flexible"}
+                      onChange={(e) => {
+                        setTimeSlotType(e.target.value);
+                        setIsFlexible(true);
+                        setNoOfSlots("");
+                        setDuration("");
+                      }}
+                    />
+                  </div>
+                </Form.Group>
 
-              <Form.Group controlId="form">
+                <Form.Group controlId="form">
+                  <Form.Label className="d-inline-block mr-2">
+                    Slot Duration type:
+                  </Form.Label>
+                  <div className="form-check form-check-inline">
+                    <Form.Check
+                      inline
+                      type="radio"
+                      label="Customized"
+                      name="radio"
+                      value="Customized"
+                      disabled={isFlexible}
+                      checked={slotDurationType === "Customized"}
+                      onChange={(e) => {
+                        setSlotDurationType(e.target.value);
+                        setIsCustomized(true);
+                        setDuration(e.target.checked ? "" : duration);
+                      }}
+                    />
+                    <Form.Check
+                      inline
+                      type="radio"
+                      label="Fixed"
+                      name="radio"
+                      value="Fixed"
+                      disabled={isFlexible}
+                      checked={slotDurationType === "Fixed"}
+                      onChange={(e) => {
+                        setSlotDurationType(e.target.value);
+                        setIsCustomized(false);
+                      }}
+                    />
+                  </div>
+                </Form.Group>
                 <Form.Label className="d-inline-block mr-2">
-                  Slot Duration type:
+                  No of Slots:
                 </Form.Label>
-                <div className="form-check form-check-inline">
-                  <Form.Check
-                    inline
-                    type="radio"
-                    label="Customized"
-                    name="radio"
-                    value="Customized"
-                    disabled={isFlexible}
-                    checked={slotDurationType === "Customized"}
-                    onChange={(e) => {
-                      setSlotDurationType(e.target.value);
-                      setIsCustomized(true);
-                      setDurationPerSlot(
-                        e.target.checked ? "" : durationPerSlot
-                      );
-                    }}
-                  />
-                  <Form.Check
-                    inline
-                    type="radio"
-                    label="Fixed"
-                    name="radio"
-                    value="Fixed"
-                    disabled={isFlexible}
-                    checked={slotDurationType === "Fixed"}
-                    onChange={(e) => {
-                      setSlotDurationType(e.target.value);
-                      setIsCustomized(false);
-                    }}
-                  />
-                </div>
-              </Form.Group>
-              <Form.Label className="d-inline-block mr-2">
-                No of Slots:
-              </Form.Label>
-              <Form.Control
-                type="text"
-                value={noOfSlots}
-                onChange={(e) => {
-                  setNoOfSlots(e.target.value);
-                  setIsNoOfSlots(e.target.value === "");
-                  handleInputChange(e.target.value);
-                }}
-                disabled={isFlexible}
-              />
-              <Form.Label className="d-inline-block mr-2">
-                Duration per Slot:
-              </Form.Label>
-              <Form.Control
-                type="text"
-                value={durationPerSlot}
-                onChange={(e) => {
-                  setDurationPerSlot(e.target.value);
-                  setIsDurationPerSlot(e.target.value === "");
-                }}
-                disabled={isFlexible || isCustomized}
-              />
-              <Form.Label className="d-inline-block mr-2">
-                No of Reservations (per time slot):
-              </Form.Label>
-              <Form.Control
-                type="text"
-                value={noOfReservations}
-                onChange={(e) => setNoOfReservations(e.target.value)}
-              />
-              <Form.Label className="d-inline-block mr-2">Capacity:</Form.Label>
-              <Form.Control
-                type="text"
-                onChange={(e) => {
-                  setCapacity(e.target.value);
-                }}
-                value={capacity}
-              />
-              <FormButton
-                type="submit"
-                text="Submit"
-                className="button-style"
-                onClick={handleSubmit}
-                disabled={false}
-              />
+                <Form.Control
+                  type="number"
+                  value={noOfSlots}
+                  onChange={(e) => {
+                    setNoOfSlots(e.target.value);
+                    setIsNoOfSlots(e.target.value === "");
+                    handleInputChange(e.target.value);
+                  }}
+                  disabled={isFlexible}
+                />
+                <Form.Label className="d-inline-block mr-2">
+                  Duration per Slot:
+                </Form.Label>
+                <Form.Control
+                  type="text"
+                  value={duration}
+                  placeholder="HH:MM"
+                  onChange={(e) => {
+                    setDuration(e.target.value);
+                    setIsDurationPerSlot(e.target.value === "");
+                  }}
+                  disabled={isFlexible || isCustomized}
+                />
+                <Form.Label className="d-inline-block mr-2">
+                  No of Reservations (per time slot):
+                </Form.Label>
+                <Form.Control
+                  type="number"
+                  value={noOfReservations}
+                  onChange={(e) => setNoOfReservations(e.target.value)}
+                />
+                <Form.Label className="d-inline-block mr-2">
+                  Capacity:
+                </Form.Label>
+                <Form.Control
+                  type="number"
+                  onChange={(e) => {
+                    setCapacity(e.target.value);
+                  }}
+                  value={capacity}
+                />
+                <FormButton
+                  type="submit"
+                  text="Submit"
+                  className="button-style"
+                  onClick={handleSubmit}
+                  disabled={buttonFlag}
+                />
+                {isDuplicated && (
+                  <div className="error-message">Error: ID already exists</div>
+                )}
+              </Form>
             </Tab>
             <Tab
               eventKey="profile"
@@ -331,6 +389,12 @@ const CreateReservationItem = () => {
                       onChange={(e) => {
                         const newValues = [...inputValues];
                         newValues[index].startTime = e.target.value;
+                        //update endTime using addDurationToStartTime function
+                        !isCustomized &&
+                          (newValues[index].endTime = addDurationToStartTime(
+                            e.target.value,
+                            duration
+                          ));
                         setInputValues(newValues);
                       }}
                       className="mr-2"
@@ -338,6 +402,11 @@ const CreateReservationItem = () => {
                     <span className="align-self-center">TO</span>
                     <Form.Control
                       type="time"
+                      value={
+                        !isCustomized
+                          ? addDurationToStartTime(value.startTime, duration)
+                          : value.endTime || "" //display the customized value if provided
+                      }
                       onChange={(e) => {
                         const newValues = [...inputValues];
                         newValues[index].endTime = e.target.value;

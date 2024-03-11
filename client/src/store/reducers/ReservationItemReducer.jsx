@@ -4,6 +4,7 @@ const initialState = {
   createError: null,
   createTimeSlots: [],
   timeSlotError: null,
+  checkDuplicate: false,
 };
 
 export const createReservationItemReducer = (
@@ -63,6 +64,20 @@ export const createTimeSlotReducer = (
         loading: false,
         timeSlotError: action.error,
       };
+    default:
+      return state;
+  }
+};
+
+export const checkForDuplicatesItemReducer = (
+  state = { checkDuplicate: initialState.checkDuplicate },
+  action
+) => {
+  switch (action.type) {
+    case "CHECK_DUPLICATE_RESERVATION_ITEM_ID":
+      return { ...state, checkDuplicate: action.payload };
+    case "CHECK_DUPLICATE_RESERVATION_ITEM_ID_FAILURE":
+      return { ...state, checkDuplicate: true };
     default:
       return state;
   }

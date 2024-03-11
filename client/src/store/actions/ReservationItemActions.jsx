@@ -51,3 +51,22 @@ export const createReservationItem = (data) => async (dispatch) => {
       });
     }
   };
+
+  export const checkForDuplicate = (id) => async (dispatch) => {
+    try {
+      const response = await axios.get(
+        `${BASE_URL}${RESERVATION_ITEM}?itemId=${id}`
+      );
+      console.log("response", response.data.length);
+      if (response.status === 200){
+      dispatch({
+        type: "CHECK_DUPLICATE_RESERVATION_ITEM_ID",
+        payload: response.data.length > 0,
+      });}
+    } catch (error) {
+      dispatch({
+        type: "CHECK_DUPLICATE_RESERVATION_ITEM_ID_FAILURE",
+        payload: error.message || "An error occurred",
+      });
+    }
+  };
