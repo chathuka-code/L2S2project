@@ -6,6 +6,7 @@ import CreateReservationGroup from "./pages/CreateReservationGroup";
 import ReservationGroupList from "./pages/ReservationGroupList";
 import ManageReservationGroups from "./pages/ManageReservationGroups";
 import CreateReservationItem from "./pages/CreateReservationItem";
+import ReservationItemList from "./pages/ReservationItemList";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer } from "react-toastify";
@@ -40,6 +41,13 @@ function App() {
             path="/createreservationitem"
             element={<CreateReservationItem />}
           />
+          {/* ReservationItemList */}
+        <Route
+            exact
+            path="/ReservationItemList"
+            element={<ReservationItemList />}
+          />
+          {/* ReservationItemList */}
         </Routes>
       </Router>
       <ToastContainer />

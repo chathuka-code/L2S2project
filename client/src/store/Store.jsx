@@ -12,7 +12,15 @@ import {
 } from "./reducers/ReservationGroupReducer";
 import {
   createReservationItemReducer,
-  createTimeSlotReducer
+  createTimeSlotReducer,
+  /**new part */
+  editReservationItemReducer,
+  deleteReservationItemReducer,
+  getReservationItemReducer,
+  getReservationItemByIdReducer,
+  editReservationItemFlagReducer,
+  // checkForDuplicatesReducer,
+  /**new part */
 } from "./reducers/ReservationItemReducer";
 
 const middleware = [thunk];
@@ -27,6 +35,13 @@ const rootReducer = combineReducers({
     checkForDuplicates: checkForDuplicatesReducer,
     createReservationItem: createReservationItemReducer,
     createTimeSlot: createTimeSlotReducer,
+    
+    editReservationItem: editReservationItemReducer,
+    deleteReservationItem: deleteReservationItemReducer,
+    getReservationItem: getReservationItemReducer,
+    getReservationItemById: getReservationItemByIdReducer,
+    editReservationItemFlag: editReservationItemFlagReducer,
+    checkForDuplicates: checkForDuplicatesReducer,
 });
 
 export const store = createStore(rootReducer, applyMiddleware(...middleware));

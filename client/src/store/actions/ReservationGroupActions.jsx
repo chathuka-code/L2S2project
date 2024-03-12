@@ -26,6 +26,9 @@ export const createReservationGroup = (data) => async (dispatch) => {
     });
   }
 };
+
+            /*New edited part */
+
 export const handleDetails = () => (dispatch) => {
   dispatch({ type: "DETAIL_RESERVATION_GROUP_FLAG" });
 };
