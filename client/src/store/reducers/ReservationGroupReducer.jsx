@@ -7,6 +7,7 @@ const initialState = {
   fetchReservationGroupId: [],
   editReservationGroupFlag: false,
   checkDuplicate: false,
+  fetchReservationItemByGroupFlag: false,
   createError: null,
   editError: null,
   deleteError: null,
@@ -189,7 +190,7 @@ export const getReservationGroupByIdReducer = (
 };
 
 export const checkForDuplicatesReducer = (
-  state = {checkDuplicate:initialState.checkDuplicate},
+  state = { checkDuplicate: initialState.checkDuplicate },
   action
 ) => {
   switch (action.type) {
@@ -197,6 +198,20 @@ export const checkForDuplicatesReducer = (
       return { ...state, checkDuplicate: action.payload };
     case "CHECK_DUPLICATE_RESERVATION_GROUP_ID_FAILURE":
       return { ...state, checkDuplicate: true };
+    default:
+      return state;
+  }
+};
+
+export const fetchReservationItemByGroupReducer = (
+  state = { fetchReservationItemByGroupFlag: initialState.fetchReservationItemByGroupFlag },
+  action
+) => {
+  switch (action.type) {
+    case "CHECK_FOR_RESERVATION_ITEM_BY_GROUP_ID":
+      return { ...state, fetchReservationItemByGroupFlag: action.payload };
+    case "CHECK_FOR_RESERVATION_ITEM_BY_GROUP_ID_FAILURE":
+      return { ...state, fetchReservationItemByGroupFlag: true };
     default:
       return state;
   }

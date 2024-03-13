@@ -1,228 +1,165 @@
 {
   "groupcreation": [
     {
-      "id": "3e7e",
-      "groupId": "1006",
-      "groupName": "tables"
+      "id": "9bea",
+      "groupId": "1002",
+      "groupName": "dummy 2"
     },
     {
-      "id": "4372",
-      "groupId": "1007",
-      "groupName": "cricket ground"
+      "id": "422c",
+      "groupId": "1004",
+      "groupName": "dummy 2"
     },
     {
-      "id": "0ca8",
-      "groupId": "1009",
-      "groupName": "vehicle"
-    },
-    {
-      "id": "c940",
-      "groupId": "1010",
-      "groupName": "test"
-    },
-    {
-      "id": "1ceb",
-      "groupId": "1011",
-      "groupName": "sports"
-    },
-    {
-      "id": "de9c",
-      "groupId": "1000",
-      "groupName": "film"
+      "id": "d878",
+      "groupId": "1005",
+      "groupName": "dummy 3"
     }
   ],
   "itemcreation": [
     {
-      "id": "6641",
+      "id": "0f0c",
       "itemId": "1001",
-      "itemName": "gym",
+      "itemName": "test 1",
       "timeSlotType": "Defined",
-      "noOfSlots": "5",
+      "noOfSlots": 2,
       "slotDurationType": "Customized",
-      "durationPerSlot": "1",
-      "noOfReservations": "2",
-      "capacity": "50",
-      "reservationGroup": "1ceb"
-    },
-    {
-      "id": "3f85",
-      "itemId": "1002",
-      "itemName": "table1",
-      "timeSlotType": "Defined",
-      "noOfSlots": 5,
-      "slotDurationType": "Customized",
-      "durationPerSlot": 1,
-      "noOfReservations": 10,
-      "capacity": 50,
-      "reservationGroup": "3e7e"
-    },
-    {
-      "id": "6f68",
-      "itemId": "1003",
-      "itemName": "cricket",
-      "timeSlotType": "Flexible",
-      "noOfSlots": 50,
-      "slotDurationType": "Customized",
-      "durationPerSlot": 12,
-      "noOfReservations": 50,
+      "duration": null,
+      "noOfReservations": 12,
       "capacity": 12,
-      "reservationGroup": "4372"
+      "reservationGroup": "c940"
     },
     {
-      "id": "c182",
+      "id": "abd9",
       "itemId": "1004",
-      "itemName": "xyz",
-      "timeSlotType": "Flexible",
-      "noOfSlots": null,
-      "slotDurationType": "",
-      "durationPerSlot": null,
-      "noOfReservations": 12,
-      "capacity": 12,
-      "reservationGroup": "3e7e"
-    },
-    {
-      "id": "82a3",
-      "itemId": "1010",
-      "itemName": "car",
-      "timeSlotType": "Defined",
-      "noOfSlots": 10,
-      "slotDurationType": "Customized",
-      "durationPerSlot": null,
-      "noOfReservations": 10,
-      "capacity": 10,
-      "reservationGroup": "0ca8"
-    },
-    {
-      "id": "62ed",
-      "itemId": "1010",
-      "itemName": "car",
-      "timeSlotType": "Defined",
-      "noOfSlots": 10,
-      "slotDurationType": "Fixed",
-      "durationPerSlot": 20,
-      "noOfReservations": 10,
-      "capacity": 10,
-      "reservationGroup": "0ca8"
-    },
-    {
-      "id": "eba6",
-      "itemId": "1001",
-      "itemName": "cricket 1",
-      "timeSlotType": "Defined",
-      "noOfSlots": 3,
-      "slotDurationType": "Customized",
-      "durationPerSlot": null,
-      "noOfReservations": 12,
-      "capacity": 12,
-      "reservationGroup": "4372"
-    },
-    {
-      "id": "d245",
-      "itemId": "10011001",
-      "itemName": "xyz",
-      "timeSlotType": "Defined",
-      "noOfSlots": 2,
-      "slotDurationType": "Customized",
-      "durationPerSlot": null,
-      "noOfReservations": 12,
-      "capacity": 12,
-      "reservationGroup": "4372"
-    },
-    {
-      "id": "0006",
-      "itemId": "1008",
-      "itemName": "food",
-      "timeSlotType": "Defined",
-      "noOfSlots": 2,
-      "slotDurationType": "Fixed",
-      "duration": 3,
-      "noOfReservations": 10,
-      "capacity": 10,
-      "reservationGroup": "3e7e"
-    },
-    {
-      "id": "2084",
-      "itemId": "198928",
-      "itemName": "mini minor",
-      "timeSlotType": "Defined",
-      "noOfSlots": 2,
-      "slotDurationType": "Customized",
-      "duration": null,
-      "noOfReservations": 10,
-      "capacity": 10,
-      "reservationGroup": "0ca8"
-    },
-    {
-      "id": "a9ca",
-      "itemId": "1074",
-      "itemName": "fdhnwiwhfs",
-      "timeSlotType": "Defined",
-      "noOfSlots": 2,
-      "slotDurationType": "Fixed",
-      "duration": 1,
-      "noOfReservations": 10,
-      "capacity": 10,
-      "reservationGroup": "3e7e"
-    },
-    {
-      "id": "1a7f",
-      "itemId": "0111",
-      "itemName": "table 1",
-      "timeSlotType": "Defined",
-      "noOfSlots": 2,
-      "slotDurationType": "Customized",
-      "duration": null,
-      "noOfReservations": 10,
-      "capacity": 10,
-      "reservationGroup": "3e7e"
-    },
-    {
-      "id": "24d8",
-      "itemId": "1234",
-      "itemName": "xyz",
-      "timeSlotType": "Defined",
-      "noOfSlots": 2,
-      "slotDurationType": "Fixed",
-      "duration": 1,
-      "noOfReservations": 10,
-      "capacity": 10,
-      "reservationGroup": "de9c"
-    },
-    {
-      "id": "46ae",
-      "itemId": "10101",
       "itemName": "avatar",
       "timeSlotType": "Defined",
       "noOfSlots": 2,
-      "slotDurationType": "Fixed",
-      "duration": 1,
-      "noOfReservations": 5,
-      "capacity": 5,
-      "reservationGroup": "de9c"
-    },
-    {
-      "id": "7bec",
-      "itemId": "123456",
-      "itemName": "king",
-      "timeSlotType": "Defined",
-      "noOfSlots": 2,
-      "slotDurationType": "Fixed",
-      "duration": 2,
+      "slotDurationType": "Customized",
+      "duration": null,
       "noOfReservations": 12,
       "capacity": 12,
       "reservationGroup": "de9c"
     },
     {
-      "id": "14d2",
-      "itemId": "157458",
-      "itemName": "check",
-      "timeSlotType": "Defined",
-      "noOfSlots": 2,
-      "slotDurationType": "Fixed",
-      "duration": 1,
-      "noOfReservations": 2,
-      "capacity": 2,
-      "reservationGroup": "de9c"
+      "id": "a3bd",
+      "itemId": "1005",
+      "itemName": "car",
+      "timeSlotType": "Flexible",
+      "noOfSlots": null,
+      "slotDurationType": "",
+      "duration": null,
+      "noOfReservations": 12,
+      "capacity": 12,
+      "reservationGroup": "6d91"
+    },
+    {
+      "id": "2cbd",
+      "itemId": "1010",
+      "itemName": "car",
+      "timeSlotType": "Flexible",
+      "noOfSlots": null,
+      "slotDurationType": "",
+      "duration": null,
+      "noOfReservations": 12,
+      "capacity": 12,
+      "reservationGroup": "a313"
+    },
+    {
+      "id": "6cbb",
+      "itemId": "1008",
+      "itemName": "cricket",
+      "timeSlotType": "Flexible",
+      "noOfSlots": null,
+      "slotDurationType": "",
+      "duration": null,
+      "noOfReservations": 12,
+      "capacity": 12,
+      "reservationGroup": "f2dd"
+    },
+    {
+      "id": "0f53",
+      "itemId": "1006",
+      "itemName": "dummy",
+      "timeSlotType": "Flexible",
+      "noOfSlots": null,
+      "slotDurationType": "",
+      "duration": null,
+      "noOfReservations": 12,
+      "capacity": 12,
+      "reservationGroup": "3691"
+    },
+    {
+      "id": "e6a1",
+      "itemId": "1111",
+      "itemName": "dummy",
+      "timeSlotType": "Flexible",
+      "noOfSlots": null,
+      "slotDurationType": "",
+      "duration": null,
+      "noOfReservations": 12,
+      "capacity": 12,
+      "reservationGroup": "6436"
+    },
+    {
+      "id": "4064",
+      "itemId": "1234",
+      "itemName": "hall 1",
+      "timeSlotType": "Flexible",
+      "noOfSlots": null,
+      "slotDurationType": "",
+      "duration": null,
+      "noOfReservations": 12,
+      "capacity": 12,
+      "reservationGroup": "9283"
+    },
+    {
+      "id": "9991",
+      "itemId": "1459",
+      "itemName": "dummy",
+      "timeSlotType": "Flexible",
+      "noOfSlots": null,
+      "slotDurationType": "",
+      "duration": null,
+      "noOfReservations": 12,
+      "capacity": 12,
+      "reservationGroup": "1481"
+    },
+    {
+      "id": "ee45",
+      "itemId": "4586",
+      "itemName": "dummy",
+      "timeSlotType": "Flexible",
+      "noOfSlots": null,
+      "slotDurationType": "",
+      "duration": null,
+      "noOfReservations": 12,
+      "capacity": 12,
+      "reservationGroup": "aeae"
+    },
+    {
+      "id": "1679",
+      "itemId": "9876",
+      "itemName": "check 1",
+      "timeSlotType": "Flexible",
+      "noOfSlots": null,
+      "slotDurationType": "",
+      "duration": null,
+      "noOfReservations": 1,
+      "capacity": 1,
+      "reservationGroup": "9e6e"
+    },
+    {
+      "id": "d529",
+      "itemId": "4567",
+      "itemName": "dum",
+      "timeSlotType": "Flexible",
+      "noOfSlots": null,
+      "slotDurationType": "",
+      "duration": null,
+      "noOfReservations": 8,
+      "capacity": 8,
+      "reservationGroup": "d878"
     }
   ],
   "timeslotsitem": [
@@ -449,6 +386,42 @@
       "startTime": "20:17",
       "endTime": "21:17",
       "itemId": "14d2"
+    },
+    {
+      "id": "c396",
+      "startTime": "15:40",
+      "endTime": "16:40",
+      "itemId": "665c"
+    },
+    {
+      "id": "2b6d",
+      "startTime": "17:40",
+      "endTime": "18:40",
+      "itemId": "665c"
+    },
+    {
+      "id": "6c3d",
+      "startTime": "23:02",
+      "endTime": "12:02",
+      "itemId": "0f0c"
+    },
+    {
+      "id": "1e9f",
+      "startTime": "13:02",
+      "endTime": "14:02",
+      "itemId": "0f0c"
+    },
+    {
+      "id": "08b8",
+      "startTime": "23:10",
+      "endTime": "12:10",
+      "itemId": "abd9"
+    },
+    {
+      "id": "3b36",
+      "startTime": "13:11",
+      "endTime": "14:11",
+      "itemId": "abd9"
     }
   ]
 }

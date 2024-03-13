@@ -17,6 +17,7 @@ import { fetchReservationGroups } from "../store/actions/ReservationGroupActions
 import { deleteReservationGroup } from "../store/actions/ReservationGroupActions";
 import { handleEdit } from "../store/actions/ReservationGroupActions";
 import { handleDetails } from "../store/actions/ReservationGroupActions";
+import { fetchReservationItemByGroupId } from "../store/actions/ReservationGroupActions";
 
 const ReservationGroupList = () => {
   const [selectedId, setSelectedId] = useState("");
@@ -26,7 +27,11 @@ const ReservationGroupList = () => {
   const fetchReservationGroupData = useSelector(
     (state) => state.getReservationGroup.fetchReservationGroup
   );
-  const [searchTerm, setSearchTerm] = useState('');
+  const fetchReservationItemByGroupData = useSelector(
+    (state) => state.fetchReservationItemByGroup.fetchReservationItemByGroupFlag
+  );
+  const [itemsExist, setItemsExist] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     const fetchData = async () => {
@@ -40,26 +45,46 @@ const ReservationGroupList = () => {
     fetchData();
   }, [dispatch]);
 
-  const handleChange = (event) => {
-    const identifier = event.target.name;
+  useEffect(() => {
+    if (fetchReservationItemByGroupData) {
+      console.log(
+        "fetchReservationItemByGroupData",
+        fetchReservationItemByGroupData
+      );
+      setItemsExist(fetchReservationItemByGroupData);
+    } else {
+      setItemsExist(fetchReservationItemByGroupData);
+    }
+  }, [fetchReservationItemByGroupData]);
 
-    setSelectedId(event.target.checked ? identifier : "");
+  const handleChange = (event) => {
+    if (event.target.checked) {
+      dispatch(fetchReservationItemByGroupId(event.target.name));
+      setSelectedId(event.target.name);
+    } else {
+      setSelectedId("");
+    }
   };
 
-  const filteredData = fetchReservationGroupData.filter(item =>
+  const filteredData = fetchReservationGroupData.filter((item) =>
     item.groupId.toString().includes(searchTerm)
   );
 
-  const confirmDelete = () => {
+  const confirmDelete = async () => {
     try {
-      dispatch(deleteReservationGroup(selectedId));
-      toast.success("Selected row deleted successfully");
+      if (!itemsExist) {
+        dispatch(deleteReservationGroup(selectedId));
+        toast.success("Selected row deleted successfully");
+      } else {
+        toast.error("Cannot delete group with items");
+      }
     } catch (error) {
       console.error("Error deleting row:", error);
       toast.error("Error deleting row. Please try again.");
     } finally {
       setSelectedId("");
       setShowConfirmation(false);
+      
     }
   };
 
@@ -111,7 +136,6 @@ const ReservationGroupList = () => {
               value={searchTerm}
               onChange={handleSearchChange}
             />
-            
           </h6>
           <div
             className="table-custom"
@@ -132,6 +156,7 @@ const ReservationGroupList = () => {
                       <Form.Check
                         type="checkbox"
                         name={item.id}
+                        checked={selectedId === item.id}
                         onChange={handleChange}
                       />
                       <Dropdown>

@@ -1,5 +1,6 @@
 import axios from "axios";
 import { RESERVATION_GROUP } from "../../utils/Constants.js";
+import { RESERVATION_ITEM } from "../../utils/Constants.js";
 
 const BASE_URL = process.env.REACT_APP_BASE_URL;
 
@@ -126,6 +127,25 @@ export const checkForDuplicate = (id) => async (dispatch) => {
   } catch (error) {
     dispatch({
       type: "CHECK_DUPLICATE_RESERVATION_GROUP_ID_FAILURE",
+      payload: error.message || "An error occurred",
+    });
+  }
+};
+
+export const fetchReservationItemByGroupId = (id) => async (dispatch) => {
+  try {
+    const response = await axios.get(
+      `${BASE_URL}${RESERVATION_ITEM}?reservationGroup=${id}`
+    );
+    console.log("response", response.data.length);
+    if (response.status === 200){
+    dispatch({
+      type: "CHECK_FOR_RESERVATION_ITEM_BY_GROUP_ID",
+      payload: response.data.length > 0,
+    });}
+  } catch (error) {
+    dispatch({
+      type: "CHECK_FOR_RESERVATION_ITEM_BY_GROUP_ID_FAILURE",
       payload: error.message || "An error occurred",
     });
   }
