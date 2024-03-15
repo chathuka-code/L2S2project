@@ -1,19 +1,14 @@
 {
   "groupcreation": [
     {
-      "id": "9bea",
-      "groupId": "1002",
-      "groupName": "dummy 2"
-    },
-    {
       "id": "422c",
       "groupId": "1004",
       "groupName": "dummy 2"
     },
     {
-      "id": "d878",
-      "groupId": "1005",
-      "groupName": "dummy 3"
+      "id": "5c83",
+      "groupId": "1001",
+      "groupName": "qwery"
     }
   ],
   "itemcreation": [
@@ -160,6 +155,78 @@
       "noOfReservations": 8,
       "capacity": 8,
       "reservationGroup": "d878"
+    },
+    {
+      "id": "f639",
+      "itemId": "12345",
+      "itemName": "dummy",
+      "timeSlotType": "Flexible",
+      "noOfSlots": null,
+      "slotDurationType": "",
+      "duration": null,
+      "noOfReservations": 12,
+      "capacity": 12,
+      "reservationGroup": "422c"
+    },
+    {
+      "id": "9907",
+      "itemId": "45678",
+      "itemName": "xyz",
+      "timeSlotType": "Defined",
+      "noOfSlots": 1,
+      "slotDurationType": "Customized",
+      "duration": null,
+      "noOfReservations": 12,
+      "capacity": 12,
+      "reservationGroup": "5c83"
+    },
+    {
+      "id": "951c",
+      "itemId": "7890",
+      "itemName": "check",
+      "timeSlotType": "Defined",
+      "noOfSlots": 2,
+      "slotDurationType": "Fixed",
+      "duration": 1,
+      "noOfReservations": 12,
+      "capacity": 12,
+      "reservationGroup": "5c83"
+    },
+    {
+      "id": "7ace",
+      "itemId": "456789",
+      "itemName": "test",
+      "timeSlotType": "Flexible",
+      "noOfSlots": null,
+      "slotDurationType": "",
+      "duration": null,
+      "noOfReservations": 12,
+      "capacity": 12,
+      "reservationGroup": "422c"
+    },
+    {
+      "id": "d0a2",
+      "itemId": "5678",
+      "itemName": "test",
+      "timeSlotType": "Flexible",
+      "noOfSlots": null,
+      "slotDurationType": "",
+      "duration": null,
+      "noOfReservations": "*",
+      "capacity": "-",
+      "reservationGroup": "5c83"
+    },
+    {
+      "id": "712e",
+      "itemId": "12",
+      "itemName": "ecgdsrc",
+      "timeSlotType": "Flexible",
+      "noOfSlots": null,
+      "slotDurationType": "",
+      "duration": null,
+      "noOfReservations": 12,
+      "capacity": 12,
+      "reservationGroup": "422c"
     }
   ],
   "timeslotsitem": [
@@ -422,6 +489,24 @@
       "startTime": "13:11",
       "endTime": "14:11",
       "itemId": "abd9"
+    },
+    {
+      "id": "6554",
+      "startTime": "22:55",
+      "endTime": "23:55",
+      "itemId": "9907"
+    },
+    {
+      "id": "6ffa",
+      "startTime": "22:58",
+      "endTime": "23:58",
+      "itemId": "951c"
+    },
+    {
+      "id": "5c46",
+      "startTime": "12:00",
+      "endTime": "13:00",
+      "itemId": "951c"
     }
   ]
 }

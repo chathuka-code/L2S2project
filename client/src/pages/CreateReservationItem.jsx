@@ -109,7 +109,6 @@ const CreateReservationItem = () => {
     setIsNoOfSlots(true);
     setIsCustomized(false);
     setIsDurationPerSlot(true);
-    
   };
 
   //to handle the values of the time slots
@@ -139,8 +138,8 @@ const CreateReservationItem = () => {
       noOfSlots: parseInt(noOfSlots, 10),
       slotDurationType: slotDurationType,
       duration: parseInt(duration, 10),
-      noOfReservations: parseInt(noOfReservations, 10),
-      capacity: parseInt(capacity, 10),
+      noOfReservations: noOfReservations,
+      capacity: capacity,
       reservationGroup: reservationGroup,
     };
 
@@ -345,19 +344,49 @@ const CreateReservationItem = () => {
                   No of Reservations (per time slot):
                 </Form.Label>
                 <Form.Control
-                  type="number"
+                  type="text"
                   value={noOfReservations}
-                  onChange={(e) => setNoOfReservations(e.target.value)}
+                  onChange={(e) => {
+                    const inputValue = e.target.value;
+                    // Regex pattern to match positive numbers including zero and asterisk
+                    const regex = /^[0-9*]*$/;
+
+                    // Check if the input matches the pattern
+                    if (regex.test(inputValue)) {
+                      if (inputValue === "*" || inputValue === "") {
+                        setNoOfReservations(inputValue);
+                      } else if (!isNaN(inputValue)) {
+                        setNoOfReservations(parseInt(inputValue, 10));
+                      } else {
+                        setNoOfReservations("");
+                      }
+                    } else {
+                      setNoOfReservations("");
+                    }
+                  }}
                 />
                 <Form.Label className="d-inline-block mr-2">
                   Capacity:
                 </Form.Label>
                 <Form.Control
-                  type="number"
-                  onChange={(e) => {
-                    setCapacity(e.target.value);
-                  }}
+                  type="text"
                   value={capacity}
+                  onChange={(e) => {
+                    const inputValue = e.target.value;
+                    // Regex pattern to match positive numbers including zero
+                    const regex = /^(-|[0-9]+)$/;
+
+                    // Check if the input matches the pattern
+                    if (regex.test(inputValue)) {
+                      if (inputValue === "-" || inputValue === "") {
+                        setCapacity(inputValue);
+                      } else {
+                        setCapacity(parseInt(inputValue, 10));
+                      }
+                    } else {
+                      setCapacity("");
+                    }
+                  }}
                 />
                 <FormButton
                   type="submit"

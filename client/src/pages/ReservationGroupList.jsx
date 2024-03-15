@@ -32,6 +32,7 @@ const ReservationGroupList = () => {
   );
   const [itemsExist, setItemsExist] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  
 
   useEffect(() => {
     const fetchData = async () => {
@@ -57,6 +58,8 @@ const ReservationGroupList = () => {
     }
   }, [fetchReservationItemByGroupData]);
 
+  
+
   const handleChange = (event) => {
     if (event.target.checked) {
       dispatch(fetchReservationItemByGroupId(event.target.name));
@@ -75,6 +78,7 @@ const ReservationGroupList = () => {
       if (!itemsExist) {
         dispatch(deleteReservationGroup(selectedId));
         toast.success("Selected row deleted successfully");
+        
       } else {
         toast.error("Cannot delete group with items");
       }

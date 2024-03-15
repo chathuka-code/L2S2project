@@ -12,7 +12,8 @@ import { fetchReservationGroupsById } from "../store/actions/ReservationGroupAct
 import { editReservationGroup } from "../store/actions/ReservationGroupActions";
 import { handleEdit } from "../store/actions/ReservationGroupActions";
 import { deleteReservationGroup } from "../store/actions/ReservationGroupActions";
-import {fetchReservationGroups} from "../store/actions/ReservationGroupActions";
+import { fetchReservationGroups } from "../store/actions/ReservationGroupActions";
+import { fetchReservationItemByGroupId } from "../store/actions/ReservationGroupActions";
 
 const ManageReservationGroups = () => {
   const { id } = useParams();
@@ -21,15 +22,19 @@ const ManageReservationGroups = () => {
 
   const [showConfirmation, setShowConfirmation] = useState(false);
   const navigate = useNavigate();
+  const [itemsExist, setItemsExist] = useState(false);
   const fetchReservationGroupData = useSelector(
     (state) => state.getReservationGroupById.fetchReservationGroupId
   );
   const editFlagData = useSelector(
     (state) => state.editReservationGroupFlag.editReservationGroupFlag
   );
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
   const dataForSearch = useSelector(
     (state) => state.getReservationGroup.fetchReservationGroup
+  );
+  const fetchReservationItemByGroupData = useSelector(
+    (state) => state.fetchReservationItemByGroup.fetchReservationItemByGroupFlag
   );
 
   useEffect(() => {
@@ -37,6 +42,7 @@ const ManageReservationGroups = () => {
       try {
         if (id) {
           dispatch(fetchReservationGroupsById(id));
+          dispatch(fetchReservationItemByGroupId(id));
         }
       } catch (error) {
         console.error("Error fetching data:", error);
@@ -45,6 +51,18 @@ const ManageReservationGroups = () => {
 
     fetchData();
   }, [id, dispatch]);
+
+  useEffect(() => {
+    if (fetchReservationItemByGroupData) {
+      console.log(
+        "fetchReservationItemByGroupData",
+        fetchReservationItemByGroupData
+      );
+      setItemsExist(fetchReservationItemByGroupData);
+    } else {
+      setItemsExist(fetchReservationItemByGroupData);
+    }
+  }, [fetchReservationItemByGroupData]);
 
   const handleEditEvent = () => {
     dispatch(handleEdit());
@@ -68,8 +86,12 @@ const ManageReservationGroups = () => {
   const confirmDelete = async () => {
     try {
       if (id) {
-        dispatch(deleteReservationGroup(id));
-        toast.success("Data deleted successfully");
+        if (!itemsExist) {
+          dispatch(deleteReservationGroup(id));
+          toast.success("Data deleted successfully");
+        } else {
+          toast.error("Cannot delete group with items");
+        }
       } else {
         toast.error("Cannot delete. ID is undefined.");
       }
@@ -92,17 +114,17 @@ const ManageReservationGroups = () => {
   const handleAddEvent = () => {
     navigate(`/createReservationGroup`);
   };
-  const handleSearch=()=>{
-    dispatch(fetchReservationGroups())
+  const handleSearch = () => {
+    dispatch(fetchReservationGroups());
 
-    try{
-    const result = dataForSearch.find(item => item.groupId === searchTerm);
-  
-    navigate(`/managereservationgroups/${result.id}`);
-  }catch (error) {
-    console.error("Error fetching data:", error);
-  }
-}
+    try {
+      const result = dataForSearch.find((item) => item.groupId === searchTerm);
+
+      navigate(`/managereservationgroups/${result.id}`);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+  };
 
   return (
     <>
@@ -117,7 +139,7 @@ const ManageReservationGroups = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
-           <button onClick={handleSearch}>Search</button>
+          <button onClick={handleSearch}>Search</button>
           <div className="form-container">
             <h6 className="title">
               Manage Reservation Group
